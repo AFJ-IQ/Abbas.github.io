@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abbas Fadhil Jabr | Petroleum Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e7eb;
+        }
+        html[lang="ar"] body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        html[lang="ar"] h2 {
+            font-weight: 700;
+        }
+        .glassmorphism {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .brand-gradient {
+            background: linear-gradient(90deg, #4f46e5, #c026d3, #4f46e5);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: bg-pan 3s linear infinite;
+        }
+        @keyframes bg-pan {
+            0% {
+                background-position: 0% center;
+            }
+            100% {
+                background-position: -200% center;
+            }
+        }
+        .glow-effect {
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.5), 0 0 30px rgba(192, 38, 211, 0.3);
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content-view {
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .chat-bubble-ai {
+            background-color: #374151;
+            color: #f3f4f6;
+        }
+        .chat-bubble-user {
+            background-color: #4f46e5;
+            color: white;
+        }
+        .ai-avatar {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            background-color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glassmorphism">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold brand-gradient">AFJ</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-gray-300 hover:text-white transition" data-key="nav_about">About</a>
+                <a href="#experience" class="text-gray-300 hover:text-white transition" data-key="nav_experience">Experience</a>
+                <a href="#skills" class="text-gray-300 hover:text-white transition" data-key="nav_skills">Skills</a>
+                <a href="#certifications" class="text-gray-300 hover:text-white transition" data-key="nav_certifications">Certifications</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition" data-key="nav_contact">Contact</a>
+            </div>
+            <div class="flex items-center">
+                <button id="lang-switcher" class="px-3 py-1 text-sm border border-gray-500 rounded-md hover:bg-gray-700 transition">
+                    <span data-key="lang_ar">العربية</span>
+                </button>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden ml-4 p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile menu, show/hide based on menu state. -->
+    <div id="mobile-menu" class="hidden md:hidden fixed top-16 inset-x-0 z-40 glassmorphism">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700" data-key="nav_about">About</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700" data-key="nav_experience">Experience</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700" data-key="nav_skills">Skills</a>
+            <a href="#certifications" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700" data-key="nav_certifications">Certifications</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700" data-key="nav_contact">Contact</a>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-6 pt-24">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center text-center relative overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <div id="blob1" class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600 rounded-full filter blur-3xl opacity-20 animate-pulse"></div>
+                <div id="blob2" class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600 rounded-full filter blur-3xl opacity-20 animate-pulse animation-delay-4000"></div>
+            </div>
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-12">
+                <div class="lg:order-2">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-indigo-500/50 glow-effect">
+                        <img src="https://i.imgur.com/WCXbTwb.jpeg" alt="Abbas Fadhil Jabr" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="lg:order-1 lg:text-left max-w-2xl">
+                    <h1 class="text-5xl md:text-7xl font-black text-white leading-tight" data-key="hero_headline">Abbas Fadhil Jabr</h1>
+                    <p class="text-2xl md:text-3xl mt-4 brand-gradient font-semibold" data-key="hero_subheadline">Petroleum Engineer</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 scroll-reveal">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-gradient" data-key="about_title">About Me</h2>
+            <div class="max-w-4xl mx-auto text-lg text-gray-300 text-center leading-relaxed glassmorphism p-8 rounded-2xl">
+                <p data-key="about_content">
+                    A Petroleum Engineering graduate with a strong academic background, ranked third in class over four academic years. Gained hands-on experience through internships and university projects focused on oil and gas operations. Served as Vice President of the SPE Chapter at the University of Technology Baghdad, developing leadership, teamwork, and communication skills. Eager to apply technical knowledge and grow within the oil industry.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Stats Section -->
+        <section id="stats" class="py-20 scroll-reveal">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-gradient" data-key="stats_title">Highlights</h2>
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="glassmorphism p-8 rounded-2xl flex flex-col items-center justify-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="p-4 bg-indigo-500/20 rounded-full mb-4">
+                        <svg class="w-12 h-12 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-4xl font-bold text-white">3rd</p>
+                    <p class="text-gray-400" data-key="stats_rank">Rank in Class</p>
+                </div>
+                <div class="glassmorphism p-8 rounded-2xl flex flex-col items-center justify-center transform hover:-translate-y-2 transition-transform duration-300">
+                     <div class="p-4 bg-purple-500/20 rounded-full mb-4">
+                        <svg class="w-12 h-12 text-purple-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"></path>
+                        </svg>
+                    </div>
+                    <p id="cert-count" class="text-4xl font-bold text-white">14</p>
+                    <p class="text-gray-400" data-key="stats_certs">Certifications Earned</p>
+                </div>
+                 <div class="glassmorphism p-8 rounded-2xl flex flex-col items-center justify-center transform hover:-translate-y-2 transition-transform duration-300">
+                     <div class="p-4 bg-pink-500/20 rounded-full mb-4">
+                        <svg class="w-12 h-12 text-pink-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802"></path>
+                        </svg>
+                    </div>
+                    <p class="text-4xl font-bold text-white">2</p>
+                    <p class="text-gray-400" data-key="stats_languages">Supported Languages</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Training Section -->
+        <section id="experience" class="py-20 scroll-reveal">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-gradient" data-key="experience_title">Professional Experience & Training</h2>
+            <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Experience Cards will be injected here by JS -->
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20 scroll-reveal">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-gradient" data-key="education_title">Education</h2>
+            <div class="max-w-4xl mx-auto glassmorphism p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-white" data-key="edu_degree">B.Sc. in Petroleum Engineering</h3>
+                <p class="text-indigo-400 mt-1" data-key="edu_duration">(Des 2021 - May 2025)</p>
+                <p class="text-gray-300 mt-2" data-key="edu_institution">University of Technology, College of Oil and Gas Engineering, Baghdad, Iraq</p>
+                <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                    <li data-key="edu_achievement">Ranked 3rd in class</li>
+                    <li data-key="edu_project">Graduation Project: Investigation of two-phase flow in vertical pipe, analyzing flow regime type, detecting problems, and determining pressure drop.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 scroll-reveal">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-gradient" data-key="skills_title">Skills</h2>
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="glassmorphism p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-center text-white mb-6" data-key="skills_technical">Technical Skills</h3>
+                    <div id="technical-skills-container" class="flex flex-wrap justify-center gap-4">
+                        <!-- Technical skills injected here -->
+                    </div>
+                </div>
+                 <div class="glassmorphism p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-center text-white mb-6" data-key="skills_soft">Soft Skills</h3>
+                    <div id="soft-skills-container" class="flex flex-wrap justify-center gap-4">
+                       <!-- Soft skills injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <style>.skill-tag { background-color: rgba(79, 70, 229, 0.2); color: #a5b4fc; padding: 0.5rem 1rem; border-radius: 9999px; font-weight: 500; transition: all 0.2s; } .skill-tag:hover { background-color: rgba(79, 70, 229, 0.4); transform: translateY(-2px) scale(1.05); box-shadow: 0 0 10px rgba(79, 70, 229, 0.5); }</style>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-20 scroll-reveal">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-gradient" data-key="certifications_title">Certifications</h2>
+            <div id="certifications-grid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Certifications will be injected here by JS -->
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 scroll-reveal">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-gradient" data-key="contact_title">Get In Touch</h2>
+            <div class="max-w-lg mx-auto text-center">
+                 <p class="text-gray-300 mb-8" data-key="contact_phone">Phone: +9647739119357</p>
+                <p class="text-gray-300 mb-8" data-key="contact_email">Email: abbasf.jabr@gmail.com</p>
+                <div class="flex justify-center gap-6">
+                    <a href="https://www.linkedin.com/in/abbas-f-jabr" target="_blank" class="text-gray-400 hover:text-white transition transform hover:scale-125">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/5.hvt" target="_blank" class="text-gray-400 hover:text-white transition transform hover:scale-125">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.012-3.584.07-4.85c.148-3.225 1.664-4.771 4.919-4.919 1.266-.058 1.644-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/share/1CLcw4HFcU" target="_blank" class="text-gray-400 hover:text-white transition transform hover:scale-125">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v2.385z"/></svg>
+                    </a>
+                    <a href="https://wa.me/qr/5IKYNKCMNB4UL1" target="_blank" class="text-gray-400 hover:text-white transition transform hover:scale-125">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.413 5.587A9.925 9.925 0 0 0 12.015 2h-.03C6.484 2 2 6.484 2 11.985c0 1.755.473 3.415 1.325 4.864L2.05 22l5.353-1.272a9.922 9.922 0 0 0 4.612 1.192h.03a9.925 9.925 0 0 0 9.925-9.925c0-2.665-1.045-5.18-2.938-7.008zm-6.398 14.59a8.273 8.273 0 0 1-4.24-1.21l-.3-.18-3.155.748.76-3.085-.2-.32a8.273 8.273 0 0 1-1.28-4.47C3.807 7.64 7.45 4.015 12 4.015a8.273 8.273 0 0 1 8.273 8.273c0 4.545-3.643 8.273-8.273 8.273zm4.51-5.713c-.24-.12-1.44-.71-1.665-.79s-.39-.12-.555.12c-.165.24-.63.79-.77.95s-.28.18-.525.06c-.24-.12-1.015-.375-1.935-1.192s-1.5-1.35-1.62-1.59c-.12-.24-.015-.375.105-.495.105-.105.24-.285.36-.42a.48.48 0 0 0 .06-.105c-.06-.12-.555-1.32-.75-1.815s-.405-.42-.555-.42h-.525c-.165 0-.42.06-.645.3s-.855.84-1.035 2.055c.18 1.215.885 2.385 1.005 2.565.12.18 1.695 2.595 4.125 3.63 2.43.975 2.43.69 2.865.66.435-.03 1.44-.585 1.635-1.155.195-.57.195-1.05.135-1.155s-.225-.165-.465-.285z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://t.me/AFJA4" target="_blank" class="text-gray-400 hover:text-white transition transform hover:scale-125">
+                       <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.417 15.181-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931L23.456 6.35c.272-1.227-.424-1.8-1.13-1.51L1.29 9.98c-1.23.49-1.21 1.16.25 1.44l5.39 1.683 12.64-7.957c.595-.394 1.136-.176.691.218z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-400">
+            <a href="#" class="text-2xl font-bold brand-gradient mb-4 inline-block">AFJ</a>
+            <p>&copy; <span id="year"></span> Abbas Fadhil Jabr. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="hidden fixed bottom-24 right-5 z-50 w-12 h-12 bg-indigo-600/50 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 hover:bg-indigo-600 transition-all duration-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+    </button>
+    
+    <!-- AI Chatbot -->
+    <div id="chatbot-container" class="fixed bottom-5 right-5 z-50">
+        <button id="chatbot-toggle" class="w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-full flex items-center justify-center text-white shadow-lg transform hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+        </button>
+        <div id="chatbot-window" class="hidden absolute bottom-20 right-0 w-80 h-96 glassmorphism rounded-2xl shadow-2xl flex flex-col transition-all origin-bottom-right">
+            <div class="p-4 border-b border-gray-700">
+                <h3 class="font-bold text-white text-center" data-key="chat_title">AI Assistant</h3>
+            </div>
+            <div id="chat-messages" class="flex-1 p-4 flex flex-col space-y-4 overflow-y-auto">
+                 <!-- Messages will appear here -->
+            </div>
+            <div class="p-2 border-t border-gray-700">
+                <div class="flex">
+                    <input type="text" id="chat-input" placeholder="Ask something..." class="flex-1 bg-gray-800 text-white rounded-l-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button id="chat-send" class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700">&gt;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Experience Modal -->
+    <div id="experience-modal" class="modal p-4">
+        <div class="modal-content-view max-w-4xl w-11/12 mx-auto bg-gray-900 rounded-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
+            <button id="modal-close" class="absolute top-4 right-4 text-gray-400 hover:text-white z-20 text-4xl">&times;</button>
+            <div class="p-8 overflow-y-auto">
+                <h3 id="modal-title" class="text-3xl font-bold text-white mb-2"></h3>
+                <p id="modal-subtitle" class="text-indigo-400 mb-6"></p>
+                <div id="modal-details" class="text-gray-300 space-y-2 mb-8"></div>
+                <h4 class="text-xl font-bold text-white mb-4" data-key="gallery_title">Photo Gallery</h4>
+                <div id="modal-gallery-container">
+                    <!-- Gallery grid will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate/Image Viewer Modal -->
+    <div id="certificate-modal" class="modal p-4">
+        <div id="cert-modal-content" class="modal-content-view w-auto max-w-[95vw] max-h-[90vh] relative flex flex-col bg-gray-900 p-4 rounded-lg transition-all duration-300">
+             <button id="cert-modal-close" class="absolute -top-3 -right-3 text-white bg-gray-800 rounded-full h-8 w-8 flex items-center justify-center text-xl z-10">&times;</button>
+             <div class="flex-grow w-full overflow-hidden flex items-center justify-center mb-4">
+                <img id="certificate-image" src="" alt="Certificate" class="max-w-full max-h-full object-contain rounded-lg">
+             </div>
+             <div class="flex-shrink-0 flex items-center justify-center space-x-2 md:space-x-4">
+                <button id="cert-modal-back-button" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition" data-key="back_button">Back</button>
+             </div>
+        </div>
+    </div>
+    
+    <script>
+        const content = {
+            en: {
+                lang_ar: 'العربية',
+                nav_about: 'About',
+                nav_experience: 'Experience',
+                nav_skills: 'Skills',
+                nav_certifications: 'Certifications',
+                nav_contact: 'Contact',
+                hero_headline: 'Abbas Fadhil Jabr',
+                hero_subheadline: 'Petroleum Engineer',
+                about_title: 'About Me',
+                about_content: `A Petroleum Engineering graduate with a strong academic background, ranked third in class over four academic years. Gained hands-on experience through internships and university projects focused on oil and gas operations. Served as Vice President of the SPE Chapter at the University of Technology Baghdad, developing leadership, teamwork, and communication skills. Eager to apply technical knowledge and grow within the oil industry.`,
+                stats_title: 'Highlights',
+                stats_rank: 'Rank in Class',
+                stats_certs: 'Certifications Earned',
+                stats_languages: 'Supported Languages',
+                experience_title: 'Professional Experience & Training',
+                education_title: 'Education',
+                edu_degree: 'B.Sc. in Petroleum Engineering',
+                edu_duration: '(Des 2021 - May 2025)',
+                edu_institution: 'University of Technology, College of Oil and Gas Engineering, Baghdad, Iraq',
+                edu_achievement: 'Ranked 3rd in class',
+                edu_project: 'Graduation Project: Investigation of two-phase flow in vertical pipe, analyzing flow regime type, detecting problems, and determining pressure drop.',
+                skills_title: 'Skills',
+                skills_technical: 'Technical Skills',
+                skills_soft: 'Soft Skills',
+                certifications_title: 'Certifications',
+                contact_title: 'Get In Touch',
+                contact_phone: 'Phone: +9647739119357',
+                contact_email: 'Email: abbasf.jabr@gmail.com',
+                chat_title: 'AI Assistant',
+                chat_welcome: "Hello! I am Abbas's AI assistant. Feel free to ask me about his professional profile or any questions you have about petroleum engineering and science.",
+                view_more: 'View More',
+                gallery_title: 'Photo Gallery',
+                back_button: 'Back',
+            },
+            ar: {
+                lang_ar: 'English',
+                nav_about: 'عني',
+                nav_experience: 'الخبرة',
+                nav_skills: 'المهارات',
+                nav_certifications: 'الشهادات',
+                nav_contact: 'تواصل',
+                hero_headline: 'عباس فاضل جبر',
+                hero_subheadline: 'مهندس بترول',
+                about_title: 'عني',
+                about_content: `خريج هندسة بترول بخلفية أكاديمية قوية، حصلت على المرتبة الثالثة على الدفعة لأربع سنوات أكاديمية. اكتسبت خبرة عملية من خلال التدريب الداخلي ومشاريع الجامعة التي ركزت على عمليات النفط والغاز. شغلت منصب نائب رئيس فرع جمعية مهندسي البترول (SPE) في الجامعة التكنولوجية ببغداد، مما ساهم في تطوير مهارات القيادة والعمل الجماعي والتواصل. أتطلع لتطبيق معرفتي التقنية والنمو في صناعة النفط.`,
+                stats_title: 'أبرز النقاط',
+                stats_rank: 'المرتبة في الدفعة',
+                stats_certs: 'شهادة تم الحصول عليها',
+                stats_languages: 'لغات مدعومة',
+                experience_title: 'الخبرة المهنية والتدريب',
+                education_title: 'التعليم',
+                edu_degree: 'بكالوريوس في هندسة البترول',
+                edu_duration: '(ديسمبر 2021 - مايو 2025)',
+                edu_institution: 'الجامعة التكنولوجية، كلية هندسة النفط والغاز، بغداد، العراق',
+                edu_achievement: 'المرتبة الثالثة على الدفعة',
+                edu_project: 'مشروع التخرج: دراسة الجريان ثنائي الطور في الأنابيب العمودية، تحليل نوع نظام الجريان، كشف المشاكل، وتحديد انخفاض الضغط.',
+                skills_title: 'المهارات',
+                skills_technical: 'المهارات التقنية',
+                skills_soft: 'المهارات الشخصية',
+                certifications_title: 'الشهادات',
+                contact_title: 'تواصل معي',
+                contact_phone: 'الهاتف: +9647739119357',
+                contact_email: 'البريد الإلكتروني: abbasf.jabr@gmail.com',
+                chat_title: 'المساعد الذكي',
+                chat_welcome: "مرحباً! أنا مساعد عباس الذكي. لا تتردد في سؤالي عن ملفه المهني أو أي أسئلة لديك حول هندسة البترول والعلوم.",
+                view_more: 'عرض المزيد',
+                gallery_title: 'معرض الصور',
+                back_button: 'رجوع',
+            }
+        };
+        
+        const experiences = [
+             {
+                id: 1,
+                title: { en: 'Vice President, SPE Student Chapter', ar: 'نائب رئيس فرع SPE الطلابي' },
+                subtitle: { en: 'University of Technology, Baghdad (Aug 2024 - May 2025)', ar: 'الجامعة التكنولوجية، بغداد (أغسطس 2024 - مايو 2025)' },
+                details: [
+                    { en: 'Organized technical seminars and workshops with industry experts.', ar: 'نظمت ندوات وورش عمل فنية مع خبراء الصناعة.' },
+                    { en: 'Managed the chapter\'s officer team to ensure efficient operations.', ar: 'أدرت فريق ضباط الفرع لضمان كفاءة العمليات.' },
+                    { en: 'Planned and executed major industry events, including award presentations.', ar: 'خططت ونفذت أحداثًا صناعية كبرى، بما في ذلك تقديم الجوائز.' }
+                ],
+                gallery: ["https://i.imgur.com/97FZEVq.jpeg", "https://i.imgur.com/hk7yTxP.jpeg", "https://i.imgur.com/Sn5fW1J.jpeg", "https://i.imgur.com/GLv4SmU.jpeg", "https://i.imgur.com/jMM8J3t.jpeg", "https://i.imgur.com/0h2pTdg.jpeg", "https://i.imgur.com/GYIIYz7.jpeg", "https://i.imgur.com/z7RlmVy.jpeg"]
+            },
+            {
+                id: 2,
+                title: { en: 'Training | Zubair Field Operating Division', ar: 'هيأة تشغيل الزبير' },
+                subtitle: { en: 'Basrah, Iraq (Jan 6-9, 2025)', ar: 'البصرة، العراق (6-9 يناير 2025)' },
+                details: [
+                    { en: 'Gained practical experience with drilling operations at the ZPEC 27 Drilling Rig (under SLB and ENI), focusing on rig systems and drilling fluid circulation.', ar: 'اكتسبت خبرة عملية في عمليات الحفر في منصة الحفر ZPEC 27 (تحت إشراف SLB و ENI)، مع التركيز على أنظمة الحفارة ودورة سائل الحفر.' },
+                    { en: 'Conducted a field visit to the Samsung Station operated by ENI, exploring separation stages and separator mechanisms.', ar: 'قمت بزيارة ميدانية لمحطة سامسونج التي تشغلها ENI، لاستكشاف مراحل الفصل وآليات العازلات.' },
+                    { en: 'Trained in MUD LOGGING, enhancing skills in real-time data monitoring and analysis.', ar: 'تدربت على تسجيلات الطين (MUD LOGGING)، مما عزز مهاراتي في مراقبة البيانات وتحليلها في الوقت الفعلي.' }
+                ],
+                gallery: ["https://i.imgur.com/nhbrw3K.jpeg", "https://i.imgur.com/pMHkQoe.jpeg", "https://i.imgur.com/nFcWgEj.jpeg", "https://i.imgur.com/Vj6ZshT.jpeg", "https://i.imgur.com/3KvOEqc.jpeg", "https://i.imgur.com/QU7YuRm.jpeg", "https://i.imgur.com/PP0hUR7.jpeg", "https://i.imgur.com/8RRAJ1L.jpeg", "https://i.imgur.com/vz9d4ka.jpeg", "https://i.imgur.com/4j0CBTR.jpeg", "https://i.imgur.com/PyUtzUU.jpeg", "https://i.imgur.com/5xmvhel.jpeg", "https://i.imgur.com/ADMcFV5.jpeg", "https://i.imgur.com/LGQsDQB.jpeg", "https://i.imgur.com/eXJVl5o.jpeg", "https://i.imgur.com/bt6sazi.jpeg", "https://i.imgur.com/HLmQR4p.jpeg", "https://i.imgur.com/J04qDbm.jpeg", "https://i.imgur.com/B6mc0SO.jpeg"]
+            },
+            {
+                id: 3,
+                title: { en: 'Summer Internship | Missan Oil Company', ar: 'تدريب صيفي | شركة نفط ميسان' },
+                subtitle: { en: 'Missan, Iraq (Jul 2024 - Aug 2024)', ar: 'ميسان، العراق (يوليو 2024 - أغسطس 2024)' },
+                details: [
+                    { en: 'Completed a four-week internship with lectures in Reservoir Engineering and Drilling Engineering.', ar: 'أكملت تدريباً لمدة أربعة أسابيع مع محاضرات في هندسة المكامن وهندسة الحفر.' }
+                ],
+                gallery: ["https://i.imgur.com/u4DsEuU.jpeg", "https://i.imgur.com/ezPlPxQ.jpeg", "https://i.imgur.com/Jg1A3V4.jpeg"]
+            },
+            {
+                id: 4,
+                title: { en: 'Field Training | Iraqi Drilling Company', ar: 'تدريب ميداني | شركة الحفر العراقية' },
+                subtitle: { en: 'East of Baghdad/Nahrawan Field (Dec 8, 2023)', ar: 'شرق بغداد/حقل النهروان (8 ديسمبر 2023)' },
+                details: [
+                    { en: 'Completed five hours of training focusing on drilling rig systems and mud pump operations.', ar: 'أكملت خمس ساعات من التدريب مع التركيز على أنظمة منصات الحفر وعمليات مضخات الطين.' }
+                ],
+                gallery: ["https://i.imgur.com/qrXcZU1.jpeg", "https://i.imgur.com/1bTwEQq.jpeg", "https://i.imgur.com/un7WSWL.jpeg", "https://i.imgur.com/gRqU6DN.jpeg", "https://i.imgur.com/nJFuOqJ.jpeg"]
+            }
+        ];
+
+        const certifications = [
+            { title: { en: 'Python Applications in Oil & Gas', ar: 'تطبيقات بايثون في النفط والغاز' }, issuer: 'Uptainers Academy', img: 'https://i.imgur.com/y0KUU1A.png'},
+            { title: { en: 'Gas Lift Operations', ar: 'عمليات رفع الغاز' }, issuer: 'University of Technology SPE', img: 'https://i.imgur.com/DrnKYd6.jpeg'},
+            { title: { en: 'Kill Methods', ar: 'طرق التحكم في الآبار' }, issuer: 'University of Technology SPE', img: 'https://i.imgur.com/dfG9RuA.jpeg'},
+            { title: { en: 'Coiled Tubing', ar: 'الأنابيب الملفوفة' }, issuer: 'University of Misan SPE', img: 'https://i.imgur.com/Whb5l4u.jpeg'},
+            { title: { en: 'Gas Kick Behaviour', ar: 'سلوك ركلة الغاز' }, issuer: 'University of Mosul SPE', img: 'https://i.imgur.com/6Qh4ogM.jpeg'},
+            { title: { en: 'Microsoft Word: Basic to Advanced', ar: 'مايكروسوفت وورد: من الأساسي للمتقدم' }, issuer: 'Udemy', img: 'https://i.imgur.com/PbwULTK.jpeg'},
+            { title: { en: 'Microsoft Excel: Beginner to Advanced', ar: 'مايكروسوفت إكسل: من المبتدئ للمتقدم' }, issuer: 'Udemy', img: 'https://i.imgur.com/X54iP2S.jpeg'},
+            { title: { en: 'IWCF Level 1', ar: 'المستوى الأول IWCF' }, issuer: 'International Well Control Forum', img: 'https://i.imgur.com/4gEGIwO.jpeg'},
+            { title: { en: 'Comprehensive HSE', ar: 'الصحة والسلامة والبيئة الشاملة' }, issuer: 'Basrah University for Oil & Gas SPE', img: 'https://i.imgur.com/cmrjPAE.jpeg'},
+            { title: { en: 'Surface Well Control', ar: 'التحكم السطحي في الآبار' }, issuer: 'Basrah University for Oil & Gas SPE', img: 'https://i.imgur.com/PpLQVQV.jpeg'},
+            { title: { en: 'Optimizing Bit And Drilling Parameters', ar: 'تحسين لقمة الحفر ومعلمات الحفر' }, issuer: 'Iraqi Engineers Union', img: 'https://i.imgur.com/UWUNpoT.jpeg'},
+            { title: { en: 'Fundamental of ESP', ar: 'أساسيات المضخات الغاطسة الكهربائية' }, issuer: 'Basrah University for Oil & Gas SPE', img: 'https://i.imgur.com/chuAF8i.jpeg'},
+            { title: { en: 'Oil Production and Transportation', ar: 'إنتاج ونقل النفط' }, issuer: 'University of Kerbala SPE', img: 'https://i.imgur.com/1Gh7ABn.jpeg'},
+            { title: { en: 'Well Performance and Restarting Well', ar: 'أداء الآبار وإعادة تشغيلها' }, issuer: 'University of Misan SPE', img: 'https://i.imgur.com/ZAu2c2H.jpeg'},
+        ];
+        
+        const skills = {
+            technical: [
+                { en: 'Techlog', ar: 'Techlog' }, { en: 'Neuralog', ar: 'Neuralog' }, { en: 'Neuramap', ar: 'Neuramap' },
+                { en: 'PVTp', ar: 'PVTp' }, { en: 'Petrel', ar: 'Petrel' }, { en: 'CMG', ar: 'CMG' },
+                { en: 'Python', ar: 'بايثون' }, { en: 'ANN', ar: 'الشبكات العصبية' }, { en: 'Microsoft Word', ar: 'مايكروسوفت وورد' },
+                { en: 'Excel', ar: 'إكسل' }, { en: 'PowerPoint', ar: 'بوربوينت' }
+            ],
+            soft: [
+                { en: 'Communication', ar: 'التواصل' }, { en: 'Leadership', ar: 'القيادة' }, { en: 'Teamwork', ar: 'العمل الجماعي' },
+                { en: 'Quick Learning', ar: 'التعلم السريع' }, { en: 'Presentation', ar: 'التقديم والعرض' }, { en: 'Public Speaking', ar: 'الخطابة العامة' }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentLang = 'en';
+            
+            const langSwitcher = document.getElementById('lang-switcher');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            const chatbotWindow = document.getElementById('chatbot-window');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            const expModal = document.getElementById('experience-modal');
+            const modalClose = document.getElementById('modal-close');
+            
+            const certModal = document.getElementById('certificate-modal');
+            const certModalContent = document.getElementById('cert-modal-content');
+            const certModalClose = document.getElementById('cert-modal-close');
+            const certModalBackButton = document.getElementById('cert-modal-back-button');
+            const certImage = document.getElementById('certificate-image');
+            const certificationsGrid = document.getElementById('certifications-grid');
+            const experienceGrid = document.getElementById('experience-grid');
+
+            function switchLanguage(lang) {
+                currentLang = lang;
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                
+                document.querySelectorAll('[data-key]').forEach(element => {
+                    const key = element.getAttribute('data-key');
+                    if (content[lang][key]) {
+                        element.textContent = content[lang][key];
+                    }
+                });
+                renderExperiences();
+                renderCertifications();
+                renderSkills();
+            }
+
+            langSwitcher.addEventListener('click', () => {
+                switchLanguage(currentLang === 'en' ? 'ar' : 'en');
+            });
+            
+            // Back to Top button
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('hidden');
+                } else {
+                    backToTopButton.classList.add('hidden');
+                }
+            });
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Mobile Menu Toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+
+            // On-scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Hero background interaction
+            const heroSection = document.getElementById('home');
+            const blob1 = document.getElementById('blob1');
+            const blob2 = document.getElementById('blob2');
+            heroSection.addEventListener('mousemove', (e) => {
+                const { clientX, clientY } = e;
+                const { offsetWidth, offsetHeight } = heroSection;
+                const xPos = (clientX / offsetWidth - 0.5) * 50;
+                const yPos = (clientY / offsetHeight - 0.5) * 50;
+
+                blob1.style.transform = `translate(${xPos}px, ${yPos}px)`;
+                blob2.style.transform = `translate(${-xPos}px, ${-yPos}px)`;
+            });
+            
+            // Render dynamic content
+            function renderExperiences() {
+                const container = experienceGrid;
+                container.innerHTML = '';
+                experiences.forEach(exp => {
+                    const card = document.createElement('div');
+                    card.className = 'glassmorphism p-6 rounded-2xl flex flex-col hover:bg-gray-800/50 transform hover:-translate-y-2 transition-all duration-300';
+                    card.innerHTML = `
+                        <h3 class="text-xl font-bold text-white mb-2">${exp.title[currentLang]}</h3>
+                        <p class="text-indigo-400 text-sm mb-4">${exp.subtitle[currentLang]}</p>
+                        <ul class="list-disc list-inside text-gray-400 space-y-2 flex-grow">
+                            ${exp.details.slice(0, 2).map(d => `<li>${d[currentLang]}</li>`).join('')}
+                        </ul>
+                        <button class="mt-6 self-start bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition" data-exp-id="${exp.id}">${content[currentLang].view_more}</button>
+                    `;
+                    container.appendChild(card);
+                });
+                
+                container.querySelectorAll('button[data-exp-id]').forEach(button => {
+                    button.addEventListener('click', openExperienceModal);
+                });
+            }
+
+             function renderCertifications() {
+                certificationsGrid.innerHTML = '';
+                certificationsGrid.classList.add('items-start');
+
+                certifications.forEach(cert => {
+                    const card = document.createElement('div');
+                    card.className = 'glassmorphism rounded-xl w-full overflow-hidden group transform hover:-translate-y-2 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-indigo-500/20';
+                    card.dataset.img = cert.img;
+
+                    const imageContainer = document.createElement('div');
+                    imageContainer.className = 'bg-black/20 p-2 flex justify-center items-center';
+
+                    const imgEl = new Image();
+                    imgEl.onload = function() {
+                        const ratio = this.naturalWidth / this.naturalHeight;
+                        if (ratio > 1.2) { // Landscape
+                            imageContainer.style.aspectRatio = '5 / 4';
+                        } else { // Portrait or Square
+                            imageContainer.style.aspectRatio = '4 / 5';
+                        }
+                    };
+                    imgEl.src = cert.img;
+                    imgEl.alt = cert.title[currentLang];
+                    imgEl.className = "max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500 pointer-events-none";
+                    
+                    imageContainer.appendChild(imgEl);
+
+                    const textContainer = document.createElement('div');
+                    textContainer.className = 'p-4';
+                    textContainer.innerHTML = `
+                        <h4 class="font-semibold text-white">${cert.title[currentLang]}</h4>
+                        <p class="text-sm text-gray-400">${cert.issuer}</p>
+                    `;
+                    
+                    card.appendChild(imageContainer);
+                    card.appendChild(textContainer);
+                    certificationsGrid.appendChild(card);
+                });
+            }
+
+            function renderSkills() {
+                const techContainer = document.getElementById('technical-skills-container');
+                const softContainer = document.getElementById('soft-skills-container');
+                techContainer.innerHTML = '';
+                softContainer.innerHTML = '';
+
+                skills.technical.forEach(skill => {
+                    techContainer.innerHTML += `<span class="skill-tag">${skill[currentLang]}</span>`;
+                });
+                skills.soft.forEach(skill => {
+                    softContainer.innerHTML += `<span class="skill-tag">${skill[currentLang]}</span>`;
+                });
+            }
+
+            // Experience Modal Logic
+            function openExperienceModal(e) {
+                const button = e.currentTarget;
+                const expId = button.dataset.expId;
+                const experience = experiences.find(exp => exp.id == expId);
+                
+                document.getElementById('modal-title').textContent = experience.title[currentLang];
+                document.getElementById('modal-subtitle').textContent = experience.subtitle[currentLang];
+                document.getElementById('modal-details').innerHTML = experience.details.map(d => `<p>${d[currentLang]}</p>`).join('');
+                
+                setupGalleryGrid(experience.gallery);
+                
+                expModal.style.display = 'flex';
+            }
+            
+            function setupGalleryGrid(images) {
+                const galleryContainer = document.getElementById('modal-gallery-container');
+                if (!images || images.length === 0) {
+                    galleryContainer.innerHTML = `<p class="text-gray-400">${currentLang === 'ar' ? 'لا توجد صور متاحة.' : 'No images available.'}</p>`;
+                    return;
+                }
+                
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4';
+
+                images.forEach(imageUrl => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'h-40 flex items-center justify-center overflow-hidden rounded-lg bg-black/20 cursor-pointer';
+                    wrapper.innerHTML = `
+                        <img src="${imageUrl}" alt="Gallery Image" class="max-w-full max-h-full object-contain transform hover:scale-105 transition-transform duration-300">
+                    `;
+                    grid.appendChild(wrapper);
+
+                    wrapper.addEventListener('click', () => {
+                        openImageViewer(imageUrl);
+                    });
+                });
+                galleryContainer.innerHTML = '';
+                galleryContainer.appendChild(grid);
+            }
+            
+            function openImageViewer(imageUrl) {
+                const tempImg = new Image();
+                tempImg.onload = function() {
+                    const imgWidth = this.naturalWidth;
+                    const imgHeight = this.naturalHeight;
+
+                    const maxModalWidth = window.innerWidth * 0.9;
+                    const maxModalHeight = window.innerHeight * 0.9;
+
+                    let finalWidth, finalHeight;
+
+                    const imageRatio = imgWidth / imgHeight;
+                    const containerRatio = maxModalWidth / maxModalHeight;
+
+                    if (imageRatio > containerRatio) {
+                        finalWidth = maxModalWidth;
+                        finalHeight = maxModalWidth / imageRatio;
+                    } else {
+                        finalHeight = maxModalHeight;
+                        finalWidth = maxModalHeight * imageRatio;
+                    }
+
+                    certModalContent.style.width = `${finalWidth}px`;
+                    certModalContent.style.height = `${finalHeight}px`;
+
+                    certImage.src = imageUrl;
+                    certModal.style.display = 'flex';
+                };
+                tempImg.src = imageUrl;
+            }
+            
+            // Certificate Modal Logic
+            certificationsGrid.addEventListener('click', (e) => {
+                const card = e.target.closest('[data-img]');
+                if (card) {
+                    openImageViewer(card.dataset.img);
+                }
+            });
+
+            modalClose.addEventListener('click', () => {
+                expModal.style.display = 'none';
+            });
+            certModalClose.addEventListener('click', () => certModal.style.display = 'none');
+            certModalBackButton.addEventListener('click', () => certModal.style.display = 'none');
+
+
+            window.addEventListener('click', (e) => {
+                if (e.target == expModal) {
+                    expModal.style.display = 'none';
+                }
+                if (e.target == certModal) certModal.style.display = 'none';
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    expModal.style.display = 'none';
+                    certModal.style.display = 'none';
+                }
+            });
+            
+            // --- Gemini API Features ---
+
+            // Reusable Gemini API call function
+            async function callGemini(systemPrompt, userQuery) {
+                try {
+                    const apiKey = ""; // Provided by the environment
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                    };
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API error: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (!result.candidates || result.candidates.length === 0 || !result.candidates[0].content) {
+                         console.error("Gemini API Response Blocked:", result.promptFeedback);
+                         let blockReason = result.promptFeedback?.blockReason || "an unknown reason (possibly safety filters)";
+                         return `The AI's response was blocked for ${blockReason}. Please try rephrasing your request.`;
+                    }
+                    
+                    return result.candidates[0].content.parts[0].text;
+
+                } catch (error) {
+                    console.error("Gemini API call failed:", error);
+                    return "Sorry, I couldn't process that request due to a network or server error.";
+                }
+            }
+            
+            // Chatbot logic
+            chatbotToggle.addEventListener('click', () => {
+                const isHidden = chatbotWindow.classList.contains('hidden');
+                chatbotWindow.classList.toggle('hidden');
+                if(isHidden && chatMessages.children.length === 0){
+                    addMessage(content[currentLang].chat_welcome, 'ai');
+                }
+            });
+
+            function addMessage(text, sender) {
+                const messageContainer = document.createElement('div');
+                messageContainer.className = 'w-full flex items-end gap-2';
+
+                const messageEl = document.createElement('div');
+                messageEl.className = 'p-3 rounded-lg max-w-xs break-words';
+                messageEl.textContent = text;
+
+                if (sender === 'user') {
+                    messageContainer.classList.add('justify-end');
+                    messageEl.classList.add('chat-bubble-user');
+                    messageContainer.appendChild(messageEl);
+                } else { // AI message
+                    messageContainer.classList.add('justify-start');
+                    messageEl.classList.add('chat-bubble-ai');
+                    
+                    const avatar = document.createElement('div');
+                    avatar.className = 'ai-avatar';
+                    avatar.innerHTML = `<svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>`;
+                    
+                    messageContainer.appendChild(avatar);
+                    messageContainer.appendChild(messageEl);
+                }
+                
+                chatMessages.appendChild(messageContainer);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function getProfileSummary(lang) {
+                let summary = `Abbas Fadhil Jabr is a Petroleum Engineering graduate, ranked 3rd in class.\n`;
+                summary += `Experience includes: ${experiences.map(e => e.title[lang]).join(', ')}.\n`;
+                summary += `Technical skills are: ${skills.technical.map(s => s[lang]).join(', ')}.\n`;
+                summary += `Soft skills are: ${skills.soft.map(s => s[lang]).join(', ')}.\n`;
+                summary += `He has ${certifications.length} certifications including ${certifications.slice(0,3).map(c => c.title[lang]).join(', ')}.`;
+                return summary;
+            }
+
+            async function handleSendMessage() {
+                const userMessage = chatInput.value.trim();
+                if (!userMessage) return;
+
+                addMessage(userMessage, 'user');
+                chatInput.value = '';
+                addMessage('...', 'ai');
+
+                const isPersonalQuestion = /abbas|his|profile|experience|skills|education|contact|his profile/i.test(userMessage);
+                
+                let systemPrompt = "";
+                let userQuery = userMessage;
+
+                if (isPersonalQuestion) {
+                    systemPrompt = "You are Abbas Fadhil Jabr's AI assistant. Answer questions based on the provided portfolio information. Be concise and professional.";
+                    const profileSummary = getProfileSummary(currentLang);
+                    userQuery = `Based on this summary about Abbas Fadhil Jabr: "${profileSummary}", answer the following question concisely: ${userMessage}`;
+                } else {
+                    systemPrompt = "You are a helpful AI assistant knowledgeable in petroleum engineering, science, and general topics.";
+                }
+
+                const aiResponse = await callGemini(systemPrompt, userQuery);
+                
+                chatMessages.lastChild.remove();
+                addMessage(aiResponse, 'ai');
+            }
+
+            // --- Event Listeners ---
+            chatSend.addEventListener('click', handleSendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleSendMessage();
+                }
+            });
+
+
+            // Initial render
+            document.getElementById('year').textContent = new Date().getFullYear();
+            document.getElementById('cert-count').textContent = certifications.length;
+            switchLanguage('en');
+        });
+    </script>
+
+</body>
+</html>
+
